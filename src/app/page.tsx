@@ -16,6 +16,12 @@ const INITIAL_FORM = {
   value: "",
 };
 
+/** Azul medianoche para textos / superficies oscuras */
+const theme = {
+  surfaceNight: "bg-[#0a1628]",
+  textNight: "text-[#0a1628]",
+} as const;
+
 function BoxIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -73,18 +79,22 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-green-50 text-green-950">
-      <header className="border-b border-green-200 bg-white">
+    <div className={`flex min-h-screen flex-col bg-slate-100 ${theme.textNight}`}>
+      <header
+        className={`border-b-2 border-amber-500/90 ${theme.surfaceNight} shadow-lg shadow-[#0a1628]/25`}
+      >
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-4 px-4 py-4 sm:gap-6 sm:px-6">
-          <Image
-            src="/logo.png"
-            alt="Salud"
-            width={140}
-            height={160}
-            className="h-[4.5rem] w-auto max-h-[5.5rem] shrink-0 object-contain object-left sm:h-[5.5rem] sm:max-h-[6rem]"
-            priority
-          />
-          <h1 className="min-w-0 text-xl font-bold tracking-tight text-green-900 sm:text-2xl">
+          <div className="shrink-0 rounded-lg bg-black/35 p-2 ring-2 ring-amber-500/70">
+            <Image
+              src="/logo.png"
+              alt="LINCE"
+              width={200}
+              height={72}
+              className="h-12 w-auto max-w-[min(100%,220px)] object-contain object-center sm:h-14"
+              priority
+            />
+          </div>
+          <h1 className="min-w-0 text-xl font-bold tracking-tight text-amber-100 sm:text-2xl">
             MiAppCatálogo
           </h1>
         </div>
@@ -92,15 +102,15 @@ export default function Home() {
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:flex-row lg:gap-8">
         <section className="flex w-full flex-col lg:max-w-md lg:flex-shrink-0 xl:max-w-lg">
-          <div className="rounded-xl border border-green-100 bg-white p-6 shadow-md shadow-green-900/10">
-            <h2 className="text-lg font-bold text-green-900 sm:text-xl">Registrar Producto</h2>
-            <p className="mt-1 text-sm text-green-800/80">
+          <div className="rounded-xl border border-[#0a1628]/12 bg-white p-6 shadow-md shadow-slate-400/25 ring-1 ring-rose-950/10">
+            <h2 className={`text-lg font-bold sm:text-xl ${theme.textNight}`}>Registrar Producto</h2>
+            <p className="mt-1 text-sm text-slate-600">
               Ingresa los detalles para añadir un nuevo artículo al catálogo.
             </p>
 
             <div className="mt-6 space-y-5">
               <div>
-                <label htmlFor="product-name" className="block text-sm font-medium text-green-900">
+                <label htmlFor="product-name" className={`block text-sm font-medium ${theme.textNight}`}>
                   Nombre del producto
                 </label>
                 <input
@@ -112,12 +122,12 @@ export default function Home() {
                     setForm((f) => ({ ...f, name: e.target.value }));
                   }}
                   placeholder="Ej. Computadora portátil"
-                  className="mt-1.5 w-full rounded-lg border border-green-200 bg-white px-3 py-2.5 text-green-950 placeholder:text-green-600/50 outline-none transition focus:border-green-700 focus:ring-2 focus:ring-green-600/25"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#0a1628] focus:ring-2 focus:ring-amber-500/35"
                 />
               </div>
 
               <div>
-                <label htmlFor="product-details" className="block text-sm font-medium text-green-900">
+                <label htmlFor="product-details" className={`block text-sm font-medium ${theme.textNight}`}>
                   Detalle
                 </label>
                 <textarea
@@ -129,17 +139,17 @@ export default function Home() {
                   }}
                   placeholder="Describe las características principales..."
                   rows={4}
-                  className="mt-1.5 w-full resize-y rounded-lg border border-green-200 bg-white px-3 py-2.5 text-green-950 placeholder:text-green-600/50 outline-none transition focus:border-green-700 focus:ring-2 focus:ring-green-600/25"
+                  className="mt-1.5 w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#0a1628] focus:ring-2 focus:ring-amber-500/35"
                 />
               </div>
 
               <div>
-                <label htmlFor="product-value" className="block text-sm font-medium text-green-900">
+                <label htmlFor="product-value" className={`block text-sm font-medium ${theme.textNight}`}>
                   Valor
                 </label>
-                <div className="mt-1.5 flex overflow-hidden rounded-lg border border-green-200 bg-white transition focus-within:border-green-700 focus-within:ring-2 focus-within:ring-green-600/25">
+                <div className="mt-1.5 flex overflow-hidden rounded-lg border border-slate-300 bg-white transition focus-within:border-[#0a1628] focus-within:ring-2 focus-within:ring-amber-500/35">
                   <span
-                    className="flex items-center border-r border-green-200 bg-green-100 px-3 text-sm font-semibold text-green-900"
+                    className="flex items-center border-r border-amber-600/40 bg-amber-100 px-3 text-sm font-semibold text-amber-950"
                     aria-hidden
                   >
                     $
@@ -154,13 +164,13 @@ export default function Home() {
                       setForm((f) => ({ ...f, value: e.target.value }));
                     }}
                     placeholder="0.00"
-                    className="min-w-0 flex-1 border-0 bg-transparent px-3 py-2.5 text-green-950 placeholder:text-green-600/50 outline-none"
+                    className="min-w-0 flex-1 border-0 bg-transparent px-3 py-2.5 text-slate-900 placeholder:text-slate-400 outline-none"
                   />
                 </div>
               </div>
 
               {formError ? (
-                <p className="text-sm text-red-700" role="alert">
+                <p className="text-sm text-rose-800" role="alert">
                   {formError}
                 </p>
               ) : null}
@@ -168,7 +178,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={handleAddProduct}
-                className="w-full rounded-lg bg-green-800 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+                className={`w-full rounded-lg bg-amber-500 px-4 py-3 text-sm font-semibold shadow-md shadow-amber-900/20 transition hover:bg-amber-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 ${theme.textNight}`}
               >
                 + Agregar Producto
               </button>
@@ -177,21 +187,21 @@ export default function Home() {
         </section>
 
         <section className="flex min-h-[320px] flex-1 flex-col">
-          <div className="flex h-full min-h-0 flex-1 flex-col rounded-xl border border-green-100 bg-white p-6 shadow-md shadow-green-900/10">
+          <div className="flex h-full min-h-0 flex-1 flex-col rounded-xl border border-[#0a1628]/12 bg-white p-6 shadow-md shadow-slate-400/25 ring-1 ring-rose-950/10">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <h2 className="text-lg font-bold text-green-900 sm:text-xl">Vitrina de Productos</h2>
-              <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-900 ring-1 ring-green-300/80">
+              <h2 className={`text-lg font-bold sm:text-xl ${theme.textNight}`}>Vitrina de Productos</h2>
+              <span className="inline-flex items-center rounded-full bg-rose-950 px-3 py-1 text-xs font-semibold text-amber-100 ring-1 ring-amber-500/40">
                 [{products.length}] Artículos registrados
               </span>
             </div>
 
             {products.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-3 py-12 text-center">
-                <BoxIcon className="text-green-300" />
-                <h3 className="text-base font-semibold text-green-900 sm:text-lg">
+                <BoxIcon className="text-amber-500/80" />
+                <h3 className={`text-base font-semibold sm:text-lg ${theme.textNight}`}>
                   Tu catálogo está vacío
                 </h3>
-                <p className="max-w-sm text-sm text-green-800/85">
+                <p className="max-w-sm text-sm text-slate-600">
                   Registra tu primer producto en el panel izquierdo para verlo aparecer aquí
                   instantáneamente.
                 </p>
@@ -201,11 +211,11 @@ export default function Home() {
                 {products.map((product) => (
                   <li
                     key={product.id}
-                    className="rounded-lg border border-green-100 bg-green-50 p-4 shadow-sm ring-1 ring-green-100/90"
+                    className="rounded-lg border border-slate-200/90 border-l-4 border-l-rose-900 bg-slate-50/80 p-4 shadow-sm ring-1 ring-[#0a1628]/5"
                   >
-                    <p className="font-semibold text-green-900">{product.name}</p>
-                    <p className="mt-1 text-sm text-green-800/90">{product.details}</p>
-                    <p className="mt-2 text-sm font-bold text-green-800">
+                    <p className={`font-semibold ${theme.textNight}`}>{product.name}</p>
+                    <p className="mt-1 text-sm text-slate-600">{product.details}</p>
+                    <p className="mt-2 text-sm font-bold text-amber-700">
                       ${product.value.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                   </li>
@@ -216,9 +226,9 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="mt-auto border-t border-green-950 bg-green-950 py-5">
-        <p className="px-4 text-center text-sm text-green-50">
-          Desarrollado por Alejandro Reyes Ayala — Grupo: 4DPGM
+      <footer className="mt-auto border-t-4 border-amber-500 bg-[#0a1628] py-5">
+        <p className="px-4 text-center text-sm text-amber-100">
+          Desarrollado por cornejo saucedo sheccid ximena — Grupo: 4DPGM
         </p>
       </footer>
     </div>
