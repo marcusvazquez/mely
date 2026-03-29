@@ -228,7 +228,7 @@ export default function Home() {
 
       <footer className="mt-auto border-t-4 border-amber-500 bg-[#0a1628] py-5">
         <p className="px-4 text-center text-sm text-amber-100">
-          Desarrollado por cornejo saucedo sheccid ximena — Grupo: 4DPGM
+          Desarrollado por jimenez olivares melaniel avril — Grupo: 4DPGM
         </p>
       </footer>
     </div>
